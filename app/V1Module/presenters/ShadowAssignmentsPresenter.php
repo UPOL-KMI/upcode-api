@@ -6,6 +6,7 @@ use App\Helpers\MetaFormats\Attributes\Post;
 use App\Helpers\MetaFormats\Attributes\Path;
 use App\Helpers\MetaFormats\Validators\VArray;
 use App\Helpers\MetaFormats\Validators\VBool;
+use App\Helpers\MetaFormats\Validators\VDouble;
 use App\Helpers\MetaFormats\Validators\VInt;
 use App\Helpers\MetaFormats\Validators\VMixed;
 use App\Helpers\MetaFormats\Validators\VString;
@@ -18,6 +19,7 @@ use App\Exceptions\InvalidStateException;
 use App\Exceptions\NotFoundException;
 use App\Exceptions\FrontendErrorMappings;
 use App\Helpers\Localizations;
+use App\Helpers\Points;
 use App\Helpers\Notifications\AssignmentEmailsSender;
 use App\Async\Dispatcher;
 use App\Async\Handler\PointsNotificationJobHandler;
@@ -328,7 +330,7 @@ class ShadowAssignmentsPresenter extends BasePresenter
      * @throws InvalidStateException
      */
     #[Post("userId", new VUuid(), "Identifier of the user which is marked as awardee for points")]
-    #[Post("points", new VInt(), "Number of points assigned to the user")]
+    #[Post("points", new VDouble(), "Number of points assigned to the user, at most two decimal places")]
     #[Post("note", new VString(), "Note about newly created points")]
     #[Post(
         "awardedAt",
@@ -341,7 +343,7 @@ class ShadowAssignmentsPresenter extends BasePresenter
     {
         $req = $this->getRequest();
         $userId = $req->getPost("userId");
-        $points = (int)$req->getPost("points");
+        $points = Points::parse("points", $req->getPost("points"));
         $note = $req->getPost("note");
 
         $awardedAt = $req->getPost("awardedAt") ?: null;
@@ -399,7 +401,7 @@ class ShadowAssignmentsPresenter extends BasePresenter
      * @throws NotFoundException
      * @throws InvalidStateException
      */
-    #[Post("points", new VInt(), "Number of points assigned to the user")]
+    #[Post("points", new VDouble(), "Number of points assigned to the user, at most two decimal places")]
     #[Post("note", new VString(0, 1024), "Note about newly created points")]
     #[Post(
         "awardedAt",
@@ -414,7 +416,7 @@ class ShadowAssignmentsPresenter extends BasePresenter
         $oldPoints = $pointsEntity->getPoints();
 
         $req = $this->getRequest();
-        $points = (int)$req->getPost("points");
+        $points = Points::parse("points", $req->getPost("points"));
         $note = $req->getPost("note");
 
         $awardedAt = $req->getPost("awardedAt") ?: null;

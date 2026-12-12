@@ -2,6 +2,7 @@
 
 namespace App\Model\Entity;
 
+use App\Helpers\Points;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -97,20 +98,19 @@ class AssignmentSolution
     #[ORM\Column(type: 'integer')]
     protected $issues = 0;
 
-    #[ORM\Column(type: 'integer')]
+    #[ORM\Column(type: 'decimal', precision: 8, scale: 2)]
     protected $bonusPoints;
 
-    #[ORM\Column(type: 'integer', nullable: true)]
+    #[ORM\Column(type: 'decimal', precision: 8, scale: 2, nullable: true)]
     protected $overriddenPoints;
 
     /**
      * Get points acquired by evaluation. If evaluation is not present return null.
-     * @return int|null
      */
-    public function getPoints(): ?int
+    public function getPoints(): int|float|null
     {
         if ($this->overriddenPoints !== null) {
-            return $this->overriddenPoints;
+            return Points::normalize($this->overriddenPoints);
         }
 
         if ($this->lastSubmission === null) {
@@ -128,12 +128,10 @@ class AssignmentSolution
     /**
      * Get total points which this solution got. Including bonus points and points
      * for evaluation.
-     * @return int
      */
-    public function getTotalPoints()
+    public function getTotalPoints(): int|float
     {
-        $points = $this->getPoints() ?? 0;
-        return $points + $this->bonusPoints;
+        return Points::sum([$this->getPoints(), $this->getBonusPoints()]);
     }
 
     /**
@@ -195,7 +193,7 @@ class AssignmentSolution
     {
         $this->accepted = false;
         $this->reviewRequest = false;
-        $this->bonusPoints = 0;
+        $this->bonusPoints = Points::toColumn(0);
         $this->submissions = new ArrayCollection();
         $this->overriddenPoints = null;
         $this->reviewComments = new ArrayCollection();
@@ -314,24 +312,24 @@ class AssignmentSolution
         return $this->solution;
     }
 
-    public function getBonusPoints(): int
+    public function getBonusPoints(): int|float
     {
-        return $this->bonusPoints;
+        return Points::normalize($this->bonusPoints);
     }
 
-    public function setBonusPoints(int $bonusPoints): void
+    public function setBonusPoints(int|float $bonusPoints): void
     {
-        $this->bonusPoints = $bonusPoints;
+        $this->bonusPoints = Points::toColumn($bonusPoints);
     }
 
-    public function getOverriddenPoints(): ?int
+    public function getOverriddenPoints(): int|float|null
     {
-        return $this->overriddenPoints;
+        return Points::normalize($this->overriddenPoints);
     }
 
-    public function setOverriddenPoints(?int $overriddenPoints): void
+    public function setOverriddenPoints(int|float|null $overriddenPoints): void
     {
-        $this->overriddenPoints = $overriddenPoints;
+        $this->overriddenPoints = Points::toColumn($overriddenPoints);
     }
 
     /**

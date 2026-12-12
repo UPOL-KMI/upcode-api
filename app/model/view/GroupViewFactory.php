@@ -4,6 +4,7 @@ namespace App\Model\View;
 
 use App\Helpers\EvaluationStatus\EvaluationStatus;
 use App\Helpers\GroupBindings\GroupBindingAccessor;
+use App\Helpers\Points;
 use App\Helpers\PermissionHints;
 use App\Model\Entity\Assignment;
 use App\Model\Entity\AssignmentSolution;
@@ -66,33 +67,19 @@ class GroupViewFactory
     /**
      * Get total sum of points which given user gained in given solutions.
      * @param AssignmentSolution[] $solutions list of assignment solutions
-     * @return int
      */
-    private function getPointsGainedByStudentForSolutions(array $solutions)
+    private function getPointsGainedByStudentForSolutions(array $solutions): int|float
     {
-        return array_reduce(
-            $solutions,
-            function ($carry, AssignmentSolution $solution) {
-                return $carry + $solution->getTotalPoints();
-            },
-            0
-        );
+        return Points::sum(array_map(fn(AssignmentSolution $solution) => $solution->getTotalPoints(), $solutions));
     }
 
     /**
      * Get total sum of points which given user gained in given shadow assignments.
      * @param ShadowAssignmentPoints[] $shadowPointsList
-     * @return int
      */
-    private function getPointsForShadowAssignments(array $shadowPointsList): int
+    private function getPointsForShadowAssignments(array $shadowPointsList): int|float
     {
-        return array_reduce(
-            $shadowPointsList,
-            function ($carry, ShadowAssignmentPoints $points) {
-                return $carry + $points->getPoints();
-            },
-            0
-        );
+        return Points::sum(array_map(fn(ShadowAssignmentPoints $points) => $points->getPoints(), $shadowPointsList));
     }
 
     /**
@@ -138,8 +125,10 @@ class GroupViewFactory
             $this->getShadowAssignments($group)->getValues(),
             $student
         );
-        $gainedPoints = $this->getPointsGainedByStudentForSolutions($assignmentSolutions);
-        $gainedPoints += $this->getPointsForShadowAssignments($shadowPointsMap);
+        $gainedPoints = Points::sum([
+            $this->getPointsGainedByStudentForSolutions($assignmentSolutions),
+            $this->getPointsForShadowAssignments($shadowPointsMap),
+        ]);
 
         $studentReviewRequests = $reviewRequests[$student->getId()] ?? [];
 

@@ -5,7 +5,7 @@ namespace App\V1Module\Presenters;
 use App\Helpers\MetaFormats\Attributes\Post;
 use App\Helpers\MetaFormats\Attributes\Path;
 use App\Helpers\MetaFormats\Validators\VBool;
-use App\Helpers\MetaFormats\Validators\VInt;
+use App\Helpers\MetaFormats\Validators\VDouble;
 use App\Helpers\MetaFormats\Validators\VMixed;
 use App\Helpers\MetaFormats\Validators\VString;
 use App\Helpers\MetaFormats\Validators\VUuid;
@@ -17,11 +17,11 @@ use App\Exceptions\NotFoundException;
 use App\Exceptions\NotReadyException;
 use App\Helpers\EvaluationLoadingHelper;
 use App\Helpers\FileStorageManager;
+use App\Helpers\Points;
 use App\Async\Dispatcher;
 use App\Async\Handler\PointsNotificationJobHandler;
 use App\Model\Repository\AsyncJobs;
 use App\Helpers\Notifications\SolutionFlagChangedEmailSender;
-use App\Helpers\Validators;
 use App\Model\Entity\AssignmentSolutionSubmission;
 use App\Model\Repository\AssignmentSolutions;
 use App\Model\Repository\AssignmentSolutionSubmissions;
@@ -346,7 +346,7 @@ class AssignmentSolutionsPresenter extends BasePresenter
      * @throws InvalidApiArgumentException
      * @throws InvalidStateException
      */
-    #[Post("bonusPoints", new VInt(), "New amount of bonus points, can be negative number")]
+    #[Post("bonusPoints", new VDouble(), "New amount of bonus points, can be negative number, at most two decimal places")]
     #[Post(
         "overriddenPoints",
         new VMixed(),
@@ -363,8 +363,12 @@ class AssignmentSolutionsPresenter extends BasePresenter
         $oldBonusPoints = $solution->getBonusPoints();
         $oldOverriddenPoints = $solution->getOverriddenPoints();
 
-        $newBonusPoints = $this->getRequest()->getPost("bonusPoints");
+        $newBonusPoints = Points::parse("bonusPoints", $this->getRequest()->getPost("bonusPoints"));
         $overriddenPoints = $this->getRequest()->getPost("overriddenPoints");
+        // null arrives as an empty string, so a validator cannot be declared for it
+        $overriddenPoints = ($overriddenPoints === null || $overriddenPoints === "")
+            ? null
+            : Points::parse("overriddenPoints", $overriddenPoints);
 
         // remember, who was the best in case the new points will change that
         $oldBest = null;
@@ -374,21 +378,7 @@ class AssignmentSolutionsPresenter extends BasePresenter
 
         $solution->setBonusPoints($newBonusPoints);
 
-        // TODO: validations 'null|int' for overriddenPoints cannot be used, because null is converted to empty
-        // TODO: string which immediately breaks stated validation... in the future, this behavior has to change
-        // TODO: lucky third TODO
-        if (Validators::isNumericInt($overriddenPoints)) {
-            $solution->setOverriddenPoints($overriddenPoints);
-        } else {
-            if (empty($overriddenPoints)) {
-                $solution->setOverriddenPoints(null);
-            } else {
-                throw new InvalidApiArgumentException(
-                    'overriddenPoints',
-                    "The value '$overriddenPoints' is not null nor integer"
-                );
-            }
-        }
+        $solution->setOverriddenPoints($overriddenPoints);
 
         $this->assignmentSolutions->flush();
 

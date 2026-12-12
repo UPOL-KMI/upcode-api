@@ -4,6 +4,7 @@ namespace App\Helpers\Notifications;
 
 use App\Exceptions\InvalidStateException;
 use App\Helpers\EmailHelper;
+use App\Helpers\Points;
 use App\Helpers\WebappLinks;
 use App\Helpers\Emails\EmailLatteFactory;
 use App\Helpers\Emails\EmailLocalizationHelper;
@@ -135,9 +136,9 @@ class SolutionFlagChangedEmailSender
             $best = $this->assignmentSolutions->findBestSolution($assignment, $author);
         }
 
-        $points = (string)$best->getPoints();
+        $points = Points::format($best->getPoints(), $locale);
         if ($best->getBonusPoints()) {
-            $points .= ($best->getBonusPoints() > 0 ? '+' : '') . $best->getBonusPoints();
+            $points .= ($best->getBonusPoints() > 0 ? '+' : '') . Points::format($best->getBonusPoints(), $locale);
         }
 
         $solvers = $this->assignmentSolvers->findInAssignment($assignment, $author);
@@ -262,9 +263,9 @@ class SolutionFlagChangedEmailSender
             $best = $this->assignmentSolutions->findBestSolution($assignment, $author);
         }
 
-        $points = (string)$best->getPoints();
+        $points = Points::format($best->getPoints(), $locale);
         if ($best->getBonusPoints()) {
-            $points .= ($best->getBonusPoints() > 0 ? '+' : '') . $best->getBonusPoints();
+            $points .= ($best->getBonusPoints() > 0 ? '+' : '') . Points::format($best->getBonusPoints(), $locale);
         }
 
         $solvers = $this->assignmentSolvers->findInAssignment($assignment, $author);

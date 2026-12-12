@@ -4,6 +4,7 @@ namespace App\Helpers\Notifications;
 
 use App\Exceptions\InvalidStateException;
 use App\Helpers\EmailHelper;
+use App\Helpers\Points;
 use App\Helpers\WebappLinks;
 use App\Helpers\Emails\EmailLatteFactory;
 use App\Helpers\Emails\EmailLocalizationHelper;
@@ -97,10 +98,10 @@ class PointsChangedEmailsSender
                     $locale,
                     $assignment->getGroup()->getLocalizedTexts()
                 )->getName(),
-                "points" => $solution->getPoints(),
+                "points" => Points::format($solution->getPoints(), $locale),
                 "maxPoints" => $solution->getMaxPoints(),
                 "hasBonusPoints" => $solution->getBonusPoints() !== 0,
-                "bonusPoints" => $solution->getBonusPoints(),
+                "bonusPoints" => Points::format($solution->getBonusPoints(), $locale),
                 "link" => $this->webappLinks->getAssignmentPageUrl($assignment->getId())
             ]
         );
@@ -169,7 +170,7 @@ class PointsChangedEmailsSender
                     $locale,
                     $assignment->getGroup()->getLocalizedTexts()
                 )->getName(),
-                "points" => $points->getPoints(),
+                "points" => Points::format($points->getPoints(), $locale),
                 "maxPoints" => $assignment->getMaxPoints(),
                 "link" => $this->webappLinks->getShadowAssignmentPageUrl($assignment->getId())
             ]

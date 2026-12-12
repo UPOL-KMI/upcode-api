@@ -2,6 +2,7 @@
 
 namespace App\Model\Entity;
 
+use App\Helpers\Points;
 use Doctrine\ORM\Mapping as ORM;
 use DateTime;
 
@@ -14,14 +15,14 @@ class ShadowAssignmentPoints
     use UpdatableEntity;
 
     public function __construct(
-        int $points,
+        int|float $points,
         string $note,
         ShadowAssignment $shadowAssignment,
         User $author,
         User $awardee,
         ?DateTime $awardedAt
     ) {
-        $this->points = $points;
+        $this->points = Points::toColumn($points);
         $this->shadowAssignment = $shadowAssignment;
         $this->note = $note;
         $this->author = $author;
@@ -40,7 +41,7 @@ class ShadowAssignmentPoints
     #[ORM\CustomIdGenerator(class: \Ramsey\Uuid\Doctrine\UuidGenerator::class)]
     protected $id;
 
-    #[ORM\Column(type: 'integer')]
+    #[ORM\Column(type: 'decimal', precision: 8, scale: 2)]
     protected $points;
 
     #[ORM\Column(type: 'string', length: 1024)]
@@ -101,14 +102,14 @@ class ShadowAssignmentPoints
         $this->note = $note;
     }
 
-    public function getPoints(): int
+    public function getPoints(): int|float
     {
-        return $this->points;
+        return Points::normalize($this->points);
     }
 
-    public function setPoints(int $points): void
+    public function setPoints(int|float $points): void
     {
-        $this->points = $points;
+        $this->points = Points::toColumn($points);
     }
 
     public function getAwardedAt(): ?DateTime
