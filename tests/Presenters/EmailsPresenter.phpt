@@ -70,7 +70,7 @@ class TestEmailsPresenter extends Tester\TestCase
         /** @var Mockery\Mock | EmailHelper $mockEmailHelper */
         $mockEmailHelper = Mockery::mock(EmailHelper::class);
         $mockEmailHelper->shouldReceive("sendFromDefault")
-            ->withArgs([[], "en", $subject, $message, $emails])->andReturn(true)->once();
+            ->withArgs([[], "cs", $subject, $message, $emails])->andReturn(true)->once();
         $this->presenter->emailHelper = $mockEmailHelper;
 
         $request = new Nette\Application\Request(
@@ -106,7 +106,7 @@ class TestEmailsPresenter extends Tester\TestCase
         /** @var Mockery\Mock | EmailHelper $mockEmailHelper */
         $mockEmailHelper = Mockery::mock(EmailHelper::class);
         $mockEmailHelper->shouldReceive("sendFromDefault")
-            ->withArgs([[], "en", $subject, $message, $emails])->andReturn(true)->once();
+            ->withArgs([[], "cs", $subject, $message, $emails])->andReturn(true)->once();
         $this->presenter->emailHelper = $mockEmailHelper;
 
         $request = new Nette\Application\Request(
@@ -142,7 +142,7 @@ class TestEmailsPresenter extends Tester\TestCase
         /** @var Mockery\Mock | EmailHelper $mockEmailHelper */
         $mockEmailHelper = Mockery::mock(EmailHelper::class);
         $mockEmailHelper->shouldReceive("sendFromDefault")
-            ->withArgs([[], "en", $subject, $message, $emails])->andReturn(true)->once();
+            ->withArgs([[], "cs", $subject, $message, $emails])->andReturn(true)->once();
         $this->presenter->emailHelper = $mockEmailHelper;
 
         $request = new Nette\Application\Request(
@@ -180,7 +180,7 @@ class TestEmailsPresenter extends Tester\TestCase
         /** @var Mockery\Mock | EmailHelper $mockEmailHelper */
         $mockEmailHelper = Mockery::mock(EmailHelper::class);
         $mockEmailHelper->shouldReceive("sendFromDefault")
-            ->withArgs([[], "en", $subject, $message, $emails])->andReturn(true)->once();
+            ->withArgs([[], "cs", $subject, $message, $emails])->andReturn(true)->once();
         $this->presenter->emailHelper = $mockEmailHelper;
 
         $request = new Nette\Application\Request(

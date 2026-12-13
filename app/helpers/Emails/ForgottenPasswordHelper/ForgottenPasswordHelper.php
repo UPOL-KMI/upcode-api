@@ -54,6 +54,9 @@ class ForgottenPasswordHelper
     /** @var WebappLinks */
     private $webappLinks;
 
+    /** @var EmailsConfig */
+    private $emailsConfig;
+
     /**
      * Constructor
      * @param array $notificationsConfig Parameters from configuration file
@@ -66,12 +69,14 @@ class ForgottenPasswordHelper
         EntityManagerInterface $em,
         EmailHelper $emailHelper,
         AccessManager $accessManager,
-        WebappLinks $webappLinks
+        WebappLinks $webappLinks,
+        EmailsConfig $emailsConfig
     ) {
         $this->em = $em;
         $this->emailHelper = $emailHelper;
         $this->accessManager = $accessManager;
         $this->webappLinks = $webappLinks;
+        $this->emailsConfig = $emailsConfig;
         $this->sender = Arrays::get($notificationsConfig, ["emails", "from"], "noreply@recodex");
         $this->tokenExpiration = Arrays::get(
             $notificationsConfig,
@@ -141,6 +146,7 @@ class ForgottenPasswordHelper
             [
                 "username" => $login->getUsername(),
                 "link" => $this->webappLinks->getForgottenPasswordUrl($token),
+                "siteName" => $this->emailsConfig->getSiteName(),
                 "expiresAfter" => $expiresAfter->format("H:i")
             ]
         );

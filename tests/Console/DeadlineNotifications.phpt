@@ -5,6 +5,7 @@ $container = require_once __DIR__ . "/../bootstrap.php";
 use App\Console\SendAssignmentDeadlineNotification;
 use App\Helpers\Localizations;
 use App\Helpers\EmailHelper;
+use App\Helpers\EmailsConfig;
 use App\Helpers\WebappLinks;
 use App\Helpers\Emails\EmailLocalizationHelper;
 use App\Helpers\Notifications\AssignmentEmailsSender;
@@ -95,6 +96,7 @@ class TestDeadlineNotifications extends Tester\TestCase
             $this->assignmentSolutions,
             $this->localizationHelper,
             new WebappLinks('', []),
+            $this->container->getByType(EmailsConfig::class),
         );
         $this->command = new SendAssignmentDeadlineNotification(
             "",

@@ -42,22 +42,28 @@ class InvitationHelper
      */
     private $webappLinks;
 
+    /** @var EmailsConfig */
+    private $emailsConfig;
+
     /**
      * Constructor
      * @param array $config parameters from configuration file
      * @param EmailHelper $emailHelper
      * @param AccessManager $accessManager
      * @param WebappLinks $webappLinks
+     * @param EmailsConfig $emailsConfig
      */
     public function __construct(
         array $config,
         EmailHelper $emailHelper,
         AccessManager $accessManager,
-        WebappLinks $webappLinks
+        WebappLinks $webappLinks,
+        EmailsConfig $emailsConfig
     ) {
         $this->emailHelper = $emailHelper;
         $this->accessManager = $accessManager;
         $this->webappLinks = $webappLinks;
+        $this->emailsConfig = $emailsConfig;
         $this->sender = Arrays::get($config, ["emails", "from"], "noreply@recodex");
     }
 
@@ -137,6 +143,7 @@ class InvitationHelper
             [
                 "username" => $username,
                 "link" => $this->webappLinks->getInvitationUrl($token),
+                "siteName" => $this->emailsConfig->getSiteName(),
                 "expireAt" => $expireAt,
                 "host" => $host->getName(),
                 "hostmail" => $host->getEmail(),

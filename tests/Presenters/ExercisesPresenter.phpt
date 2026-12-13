@@ -1242,7 +1242,7 @@ class TestExercisesPresenter extends Tester\TestCase
         $this->emailHelperMock->shouldReceive("setShowSettingsInfo")->andReturn($this->emailHelperMock)->once();
         $emails = ['demoGroupSupervisor@example.com', 'demoGroupSupervisor2@example.com'];
         $this->emailHelperMock->shouldReceive("send")
-            ->with('a@b.c', [], 'en', 'Exercise notification - Convex hull', Mockery::any(), $emails)->andReturn(true)->once();
+            ->with('a@b.c', [], 'cs', 'Oznámení k úloze - Convex hull', Mockery::any(), $emails)->andReturn(true)->once();
 
         $payload = PresenterTestHelper::performPresenterRequest(
             $this->presenter,
