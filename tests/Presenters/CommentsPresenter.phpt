@@ -2,8 +2,6 @@
 
 $container = require_once __DIR__ . "/../bootstrap.php";
 
-use App\Helpers\Notifications\AssignmentCommentsEmailsSender;
-use App\Helpers\Notifications\SolutionCommentsEmailsSender;
 use App\Model\Entity\Comment;
 use App\V1Module\Presenters\CommentsPresenter;
 use Doctrine\ORM\EntityManagerInterface;
@@ -132,11 +130,6 @@ class TestCommentsPresenter extends Tester\TestCase
         PresenterTestHelper::login($this->container, $this->userLogin);
         $assignmentSolution = current($this->presenter->assignmentSolutions->findAll());
 
-        // mock emails sender
-        $mockSolutionCommentsEmailsSender = Mockery::mock(SolutionCommentsEmailsSender::class);
-        $mockSolutionCommentsEmailsSender->shouldReceive("assignmentSolutionComment")->once();
-        $this->presenter->solutionCommentsEmailsSender = $mockSolutionCommentsEmailsSender;
-
         $request = new Nette\Application\Request(
             'V1:Comments',
             'POST',
@@ -163,11 +156,6 @@ class TestCommentsPresenter extends Tester\TestCase
         PresenterTestHelper::login($this->container, $this->userLogin);
         $referenceSolution = current($this->presenter->referenceExerciseSolutions->findAll());
 
-        // mock emails sender
-        $mockSolutionCommentsEmailsSender = Mockery::mock(SolutionCommentsEmailsSender::class);
-        $mockSolutionCommentsEmailsSender->shouldReceive("referenceSolutionComment")->once();
-        $this->presenter->solutionCommentsEmailsSender = $mockSolutionCommentsEmailsSender;
-
         $request = new Nette\Application\Request(
             'V1:Comments',
             'POST',
@@ -192,11 +180,6 @@ class TestCommentsPresenter extends Tester\TestCase
     {
         PresenterTestHelper::login($this->container, $this->userLogin);
         $assignment = current($this->presenter->assignments->findAll());
-
-        // mock emails sender
-        $mockAssigmentCommentsEmailsSender = Mockery::mock(AssignmentCommentsEmailsSender::class);
-        $mockAssigmentCommentsEmailsSender->shouldReceive("assignmentComment")->once();
-        $this->presenter->assignmentCommentsEmailsSender = $mockAssigmentCommentsEmailsSender;
 
         $request = new Nette\Application\Request(
             'V1:Comments',

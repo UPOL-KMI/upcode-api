@@ -26,6 +26,11 @@ $appDir = __DIR__ . '/../app';
 $configurator = new Nette\Bootstrap\Configurator();
 $configurator->setDebugMode(false);
 $configurator->setTempDirectory(TEMP_DIR);
+
+// file storage roots must exist when the container is built (see config.tests.neon)
+foreach (['local', 'hash'] as $storageDir) {
+    @mkdir(TEMP_DIR . "/storage/$storageDir", 0777, true);
+}
 $configurator->addStaticParameters(['appDir' => $appDir]);
 
 $configurator->createRobotLoader()

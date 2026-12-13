@@ -3,7 +3,6 @@
 $container = require_once __DIR__ . "/../bootstrap.php";
 
 use App\Helpers\Notifications\AssignmentEmailsSender;
-use App\Helpers\Notifications\PointsChangedEmailsSender;
 use App\Model\Entity\Assignment;
 use App\V1Module\Presenters\ShadowAssignmentsPresenter;
 use Doctrine\ORM\EntityManagerInterface;
@@ -236,10 +235,6 @@ class TestShadowAssignmentsPresenter extends Tester\TestCase
         $user = PresenterTestHelper::getUser($this->container, PresenterTestHelper::STUDENT_GROUP_MEMBER_LOGIN);
         $timestamp = time();
 
-        /** @var Mockery\Mock | PointsChangedEmailsSender $mockPointsEmailsSender */
-        $mockPointsEmailsSender = Mockery::mock(PointsChangedEmailsSender::class);
-        $mockPointsEmailsSender->shouldReceive("shadowPointsUpdated")->with(Mockery::any())->andReturn(true)->once();
-        $this->presenter->pointsChangedEmailsSender = $mockPointsEmailsSender;
 
         $request = new Nette\Application\Request(
             'V1:ShadowAssignments',
@@ -260,7 +255,7 @@ class TestShadowAssignmentsPresenter extends Tester\TestCase
         Assert::equal(200, $result['code']);
 
         $points = $result['payload'];
-        Assert::equal(1287, $points['points']);
+        Assert::same(1287, $points['points']);
         Assert::equal("some testing note", $points['note']);
         Assert::equal($this->user->getId(), $points['authorId']);
         Assert::equal($user->getId(), $points['awardeeId']);
@@ -273,17 +268,13 @@ class TestShadowAssignmentsPresenter extends Tester\TestCase
         $shadowPoints = current($this->presenter->shadowAssignmentPointsRepository->findAll());
         $timestamp = time();
 
-        /** @var Mockery\Mock | PointsChangedEmailsSender $mockPointsEmailsSender */
-        $mockPointsEmailsSender = Mockery::mock(PointsChangedEmailsSender::class);
-        $mockPointsEmailsSender->shouldReceive("shadowPointsUpdated")->with(Mockery::any())->andReturn(true)->once();
-        $this->presenter->pointsChangedEmailsSender = $mockPointsEmailsSender;
 
         $request = new Nette\Application\Request(
             'V1:ShadowAssignments',
             'POST',
             ['action' => 'updatePoints', 'pointsId' => $shadowPoints->getId()],
             [
-                'points' => 147,
+                'points' => 14.5,
                 'note' => "update some testing note",
                 'awardedAt' => $timestamp
             ]
@@ -296,7 +287,7 @@ class TestShadowAssignmentsPresenter extends Tester\TestCase
         Assert::equal(200, $result['code']);
 
         $points = $result['payload'];
-        Assert::equal(147, $points['points']);
+        Assert::same(14.5, $points['points']);
         Assert::equal("update some testing note", $points['note']);
         Assert::equal($this->user->getId(), $points['authorId']);
         Assert::equal($shadowPoints->getAwardee()->getId(), $points['awardeeId']);

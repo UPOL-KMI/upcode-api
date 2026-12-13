@@ -1,4 +1,10 @@
 parameters:
+  fileStorage:
+    local:
+      root: %tempDir%/storage/local
+    hash:
+      root: %tempDir%/storage/hash
+
   accessManager:
     verificationKey: "recodex-1234567890-1234567890-1234567890"
 

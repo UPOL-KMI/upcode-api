@@ -3,7 +3,6 @@
 $container = require_once __DIR__ . "/../bootstrap.php";
 
 use App\Exceptions\NotFoundException;
-use App\Helpers\Notifications\PointsChangedEmailsSender;
 use App\Helpers\Notifications\SolutionFlagChangedEmailSender;
 use App\Model\Entity\Assignment;
 use App\Model\Entity\AssignmentSolution;
@@ -262,10 +261,6 @@ class TestAssignmentSolutionsPresenter extends Tester\TestCase
         $correctIds = [ $best->getId(), $solution->getId() ];
         sort($correctIds);
 
-        /** @var Mockery\Mock | PointsChangedEmailsSender $mockPointsEmailsSender */
-        $mockPointsEmailsSender = Mockery::mock(PointsChangedEmailsSender::class);
-        $mockPointsEmailsSender->shouldReceive("solutionPointsUpdated")->with($solution)->andReturn(true)->once();
-        $this->presenter->pointsChangedEmailsSender = $mockPointsEmailsSender;
 
         $request = new Nette\Application\Request(
             'V1:AssignmentSolutions',
@@ -286,8 +281,55 @@ class TestAssignmentSolutionsPresenter extends Tester\TestCase
         Assert::equal($correctIds, $ids);
 
         $solution = $this->presenter->assignmentSolutions->get($solution->getId());
-        Assert::equal(4, $solution->getBonusPoints());
-        Assert::equal(857, $solution->getOverriddenPoints());
+        Assert::same(4, $solution->getBonusPoints());
+        Assert::same(857, $solution->getOverriddenPoints());
+    }
+
+    public function testSetFractionalBonusPoints()
+    {
+        PresenterTestHelper::login($this->container, "admin@admin.com");
+        $solution = current($this->presenter->assignmentSolutions->findAll());
+
+        PresenterTestHelper::performPresenterRequest(
+            $this->presenter,
+            'V1:AssignmentSolutions',
+            'POST',
+            ['action' => 'setBonusPoints', 'id' => $solution->getId()],
+            ['bonusPoints' => 0.5, 'overriddenPoints' => "18.75"]
+        );
+
+        $this->presenter->assignmentSolutions->refresh($solution);
+        Assert::same(0.5, $solution->getBonusPoints());
+        Assert::same(18.75, $solution->getOverriddenPoints());
+        Assert::same(19.25, $solution->getTotalPoints());
+
+        PresenterTestHelper::performPresenterRequest(
+            $this->presenter,
+            'V1:AssignmentSolutions',
+            'POST',
+            ['action' => 'setBonusPoints', 'id' => $solution->getId()],
+            ['bonusPoints' => 0, 'overriddenPoints' => null]
+        );
+        $this->presenter->assignmentSolutions->refresh($solution);
+        Assert::same(0, $solution->getBonusPoints());
+        Assert::null($solution->getOverriddenPoints());
+    }
+
+    public function testSetBonusPointsRejectsThreeDecimals()
+    {
+        PresenterTestHelper::login($this->container, "admin@admin.com");
+        $solution = current($this->presenter->assignmentSolutions->findAll());
+
+        Assert::exception(
+            fn() => PresenterTestHelper::performPresenterRequest(
+                $this->presenter,
+                'V1:AssignmentSolutions',
+                'POST',
+                ['action' => 'setBonusPoints', 'id' => $solution->getId()],
+                ['bonusPoints' => 0, 'overriddenPoints' => "1.125"]
+            ),
+            App\Exceptions\InvalidApiArgumentException::class
+        );
     }
 
     public function testSetFlagAcceptedTrue()

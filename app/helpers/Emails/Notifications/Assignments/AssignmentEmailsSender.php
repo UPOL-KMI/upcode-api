@@ -4,6 +4,7 @@ namespace App\Helpers\Notifications;
 
 use App\Exceptions\InvalidStateException;
 use App\Helpers\EmailHelper;
+use App\Helpers\EmailsConfig;
 use App\Helpers\Emails\EmailLatteFactory;
 use App\Helpers\Emails\EmailLocalizationHelper;
 use App\Helpers\Emails\EmailRenderResult;
@@ -33,6 +34,9 @@ class AssignmentEmailsSender
     /** @var WebappLinks */
     private $webappLinks;
 
+    /** @var EmailsConfig */
+    private $emailsConfig;
+
     /** @var string */
     private $sender;
 
@@ -43,6 +47,7 @@ class AssignmentEmailsSender
      * @param AssignmentSolutions $assignmentSolutions
      * @param EmailLocalizationHelper $localizationHelper
      * @param WebappLinks $webappLinks
+     * @param EmailsConfig $emailsConfig
      */
     public function __construct(
         array $notificationsConfig,
@@ -50,11 +55,13 @@ class AssignmentEmailsSender
         AssignmentSolutions $assignmentSolutions,
         EmailLocalizationHelper $localizationHelper,
         WebappLinks $webappLinks,
+        EmailsConfig $emailsConfig,
     ) {
         $this->emailHelper = $emailHelper;
         $this->assignmentSolutions = $assignmentSolutions;
         $this->localizationHelper = $localizationHelper;
         $this->webappLinks = $webappLinks;
+        $this->emailsConfig = $emailsConfig;
         $this->sender = Arrays::get($notificationsConfig, ["emails", "from"], "noreply@recodex");
     }
 
@@ -151,6 +158,7 @@ class AssignmentEmailsSender
                         )->getName(),
                         "maxPoints" => $assignment->getMaxPoints(),
                         "link" => $this->webappLinks->getShadowAssignmentPageUrl($assignment->getId()),
+                        "siteName" => $this->emailsConfig->getSiteName(),
                     ]
                 );
             } else {

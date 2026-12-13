@@ -50,22 +50,28 @@ class EmailVerificationHelper
     /** @var WebappLinks */
     private $webappLinks;
 
+    /** @var EmailsConfig */
+    private $emailsConfig;
+
     /**
      * Constructor
      * @param array $notificationsConfig Parameters from configuration file
      * @param EmailHelper $emailHelper
      * @param AccessManager $accessManager
      * @param WebappLinks $webappLinks
+     * @param EmailsConfig $emailsConfig
      */
     public function __construct(
         array $notificationsConfig,
         EmailHelper $emailHelper,
         AccessManager $accessManager,
-        WebappLinks $webappLinks
+        WebappLinks $webappLinks,
+        EmailsConfig $emailsConfig
     ) {
         $this->emailHelper = $emailHelper;
         $this->accessManager = $accessManager;
         $this->webappLinks = $webappLinks;
+        $this->emailsConfig = $emailsConfig;
         $this->sender = Arrays::get($notificationsConfig, ["emails", "from"], "noreply@recodex");
         $this->tokenExpiration = Arrays::get(
             $notificationsConfig,
@@ -166,6 +172,7 @@ class EmailVerificationHelper
             [
                 "email" => $user->getEmail(),
                 "link" => $this->webappLinks->getEmailVerificationUrl($token),
+                "siteName" => $this->emailsConfig->getSiteName(),
                 "expiresAfter" => $expiresAfter->format("H:i"),
                 "firstTime" => $firstTime,
             ]

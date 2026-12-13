@@ -4163,9 +4163,9 @@ paths:
                 - bonusPoints
               properties:
                 bonusPoints:
-                  description: 'New amount of bonus points, can be negative number'
-                  type: integer
-                  example: '0'
+                  description: 'New amount of bonus points, can be negative number, at most two decimal places'
+                  type: number
+                  example: '0.1'
                   nullable: false
                 overriddenPoints:
                   description: 'Overrides points assigned to solution by the system'
@@ -6826,9 +6826,9 @@ paths:
                   example: 10000000-2000-4000-8000-160000000000
                   nullable: false
                 points:
-                  description: 'Number of points assigned to the user'
-                  type: integer
-                  example: '0'
+                  description: 'Number of points assigned to the user, at most two decimal places'
+                  type: number
+                  example: '0.1'
                   nullable: false
                 note:
                   description: 'Note about newly created points'
@@ -6868,9 +6868,9 @@ paths:
                 - note
               properties:
                 points:
-                  description: 'Number of points assigned to the user'
-                  type: integer
-                  example: '0'
+                  description: 'Number of points assigned to the user, at most two decimal places'
+                  type: number
+                  example: '0.1'
                   nullable: false
                 note:
                   description: 'Note about newly created points'

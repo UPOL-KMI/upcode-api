@@ -8,6 +8,7 @@ use App\Exceptions\WrongCredentialsException;
 use App\Helpers\EmailVerificationHelper;
 use App\Helpers\RegistrationConfig;
 use App\Helpers\EmailHelper;
+use App\Helpers\EmailsConfig;
 use App\Helpers\WebappLinks;
 use App\Helpers\InvitationHelper;
 use App\Model\Entity\User;
@@ -89,7 +90,8 @@ class TestRegistrationPresenter extends Tester\TestCase
             [],
             $this->emailHelperMock,
             $this->container->getByType(AccessManager::class),
-            $this->container->getByType(WebappLinks::class)
+            $this->container->getByType(WebappLinks::class),
+            $this->container->getByType(EmailsConfig::class)
         );
     }
 
@@ -487,7 +489,7 @@ class TestRegistrationPresenter extends Tester\TestCase
         Assert::truthy($groups);
 
         $this->emailHelperMock->shouldReceive("send")
-            ->with("noreply@recodex", [$email], "en", 'User Admin Admin has invited you in ReCodEx!', Mockery::any())
+            ->with("noreply@recodex", [$email], "en", 'User Admin Admin has invited you to ReCodEx!', Mockery::any())
             ->once()->andReturn(true);
 
         PresenterTestHelper::loginDefaultAdmin($this->container);
@@ -668,7 +670,7 @@ class TestRegistrationPresenter extends Tester\TestCase
         Assert::truthy($groups);
 
         $this->emailHelperMock->shouldReceive("send")
-            ->with("noreply@recodex", [$email], "en", 'User Admin Admin has invited you in ReCodEx!', Mockery::any())
+            ->with("noreply@recodex", [$email], "en", 'User Admin Admin has invited you to ReCodEx!', Mockery::any())
             ->once()->andReturn(true);
 
         PresenterTestHelper::loginDefaultAdmin($this->container);
