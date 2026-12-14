@@ -98,10 +98,10 @@ class AssignmentSolution
     #[ORM\Column(type: 'integer')]
     protected $issues = 0;
 
-    #[ORM\Column(type: 'decimal', precision: 8, scale: 2)]
+    #[ORM\Column(type: 'decimal', precision: 9, scale: 3)]
     protected $bonusPoints;
 
-    #[ORM\Column(type: 'decimal', precision: 8, scale: 2, nullable: true)]
+    #[ORM\Column(type: 'decimal', precision: 9, scale: 3, nullable: true)]
     protected $overriddenPoints;
 
     /**

@@ -41,7 +41,7 @@ class ShadowAssignmentPoints
     #[ORM\CustomIdGenerator(class: \Ramsey\Uuid\Doctrine\UuidGenerator::class)]
     protected $id;
 
-    #[ORM\Column(type: 'decimal', precision: 8, scale: 2)]
+    #[ORM\Column(type: 'decimal', precision: 9, scale: 3)]
     protected $points;
 
     #[ORM\Column(type: 'string', length: 1024)]

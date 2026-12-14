@@ -315,7 +315,25 @@ class TestAssignmentSolutionsPresenter extends Tester\TestCase
         Assert::null($solution->getOverriddenPoints());
     }
 
-    public function testSetBonusPointsRejectsThreeDecimals()
+    public function testSetEighthsOfAPoint()
+    {
+        PresenterTestHelper::login($this->container, "admin@admin.com");
+        $solution = current($this->presenter->assignmentSolutions->findAll());
+
+        PresenterTestHelper::performPresenterRequest(
+            $this->presenter,
+            'V1:AssignmentSolutions',
+            'POST',
+            ['action' => 'setBonusPoints', 'id' => $solution->getId()],
+            ['bonusPoints' => 1, 'overriddenPoints' => "18,125"]
+        );
+        $this->presenter->assignmentSolutions->refresh($solution);
+        Assert::same(1, $solution->getBonusPoints());
+        Assert::same(18.125, $solution->getOverriddenPoints());
+        Assert::same(19.125, $solution->getTotalPoints());
+    }
+
+    public function testSetBonusPointsRejectsFourDecimals()
     {
         PresenterTestHelper::login($this->container, "admin@admin.com");
         $solution = current($this->presenter->assignmentSolutions->findAll());
@@ -326,7 +344,7 @@ class TestAssignmentSolutionsPresenter extends Tester\TestCase
                 'V1:AssignmentSolutions',
                 'POST',
                 ['action' => 'setBonusPoints', 'id' => $solution->getId()],
-                ['bonusPoints' => 0, 'overriddenPoints' => "1.125"]
+                ['bonusPoints' => 0, 'overriddenPoints' => "1.0625"]
             ),
             App\Exceptions\InvalidApiArgumentException::class
         );

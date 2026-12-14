@@ -5,13 +5,13 @@ namespace App\Helpers;
 use App\Exceptions\InvalidApiArgumentException;
 
 /**
- * Points a person types in (overridden, bonus, shadow assignment points) may carry up to two
+ * Points a person types in (overridden, bonus, shadow assignment points) may carry up to three
  * decimal places. A whole number is always reported as an int, so that a deployment where nobody
  * types a fraction answers exactly what it answered when the columns were integers.
  */
 class Points
 {
-    public const SCALE = 2;
+    public const SCALE = 3;
 
     public static function normalize(int|float|string|null $value): int|float|null
     {
@@ -44,7 +44,7 @@ class Points
     }
 
     /**
-     * Points as a reader expects them written: 18,75 in Czech, 18.75 otherwise, 18 for a whole number.
+     * Points as a reader expects them written: 18,125 in Czech, 18.125 otherwise, 18 for a whole number.
      */
     public static function format(int|float|string|null $value, string $locale): string
     {
@@ -55,7 +55,7 @@ class Points
 
     /**
      * Parse a value received from a request. Accepts ints, floats and numeric strings
-     * (a decimal comma too), with at most two decimal places.
+     * (a decimal comma too), with at most three decimal places.
      * @throws InvalidApiArgumentException
      */
     public static function parse(string $field, mixed $value): int|float
@@ -71,7 +71,7 @@ class Points
             throw new InvalidApiArgumentException($field, "The value is out of range");
         }
         if (abs($number - round($number, self::SCALE)) > 1e-9) {
-            throw new InvalidApiArgumentException($field, "Points can have at most two decimal places");
+            throw new InvalidApiArgumentException($field, "Points can have at most three decimal places");
         }
         return self::normalize($number);
     }
