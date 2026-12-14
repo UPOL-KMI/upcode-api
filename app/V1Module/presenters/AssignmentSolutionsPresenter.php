@@ -346,7 +346,7 @@ class AssignmentSolutionsPresenter extends BasePresenter
      * @throws InvalidApiArgumentException
      * @throws InvalidStateException
      */
-    #[Post("bonusPoints", new VDouble(), "New amount of bonus points, can be negative number, at most two decimal places")]
+    #[Post("bonusPoints", new VDouble(), "New amount of bonus points, can be negative number, at most three decimal places")]
     #[Post(
         "overriddenPoints",
         new VMixed(),

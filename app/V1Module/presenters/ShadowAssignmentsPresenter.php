@@ -330,7 +330,7 @@ class ShadowAssignmentsPresenter extends BasePresenter
      * @throws InvalidStateException
      */
     #[Post("userId", new VUuid(), "Identifier of the user which is marked as awardee for points")]
-    #[Post("points", new VDouble(), "Number of points assigned to the user, at most two decimal places")]
+    #[Post("points", new VDouble(), "Number of points assigned to the user, at most three decimal places")]
     #[Post("note", new VString(), "Note about newly created points")]
     #[Post(
         "awardedAt",
@@ -401,7 +401,7 @@ class ShadowAssignmentsPresenter extends BasePresenter
      * @throws NotFoundException
      * @throws InvalidStateException
      */
-    #[Post("points", new VDouble(), "Number of points assigned to the user, at most two decimal places")]
+    #[Post("points", new VDouble(), "Number of points assigned to the user, at most three decimal places")]
     #[Post("note", new VString(0, 1024), "Note about newly created points")]
     #[Post(
         "awardedAt",
