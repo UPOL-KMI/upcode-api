@@ -1,8 +1,8 @@
 %define name recodex-core
 %define short_name api
 %define install_dir /opt/%{name}
-%define version 2.22.0
-%define unmangled_version 9118f4c6e35fdddf2ae074d54efd4c78852281ad
+%define version 2.24.0
+%define unmangled_version 46d35ede3dbe0139a7562b81874d678dd4451037
 %define release 1
 
 Summary: ReCodEx core API component

@@ -47,6 +47,10 @@ parameters:
 
   webapp:
     address: "https://your.recodex.domain"
+    errorLog:
+      logDirectory: "%appDir%/../log/frontend"
+      maxDailyDetails: 100
+      maxLogSize: 102400  # in KiB
 
   submissions:
     locked: false  # if set to true, the API will not be accepting submissions (and it will be indicated in can-submit/permission hints)
@@ -260,7 +264,7 @@ acl:
     asyncJob: App\Security\ACL\IAsyncJobPermissions
     plagiarism: App\Security\ACL\IPlagiarismPermissions
   policies:
-    _: App\Security\Policies\GenericPermissionPolicy
+    GENERIC: App\Security\Policies\GenericPermissionPolicy
     group: App\Security\Policies\GroupPermissionPolicy
     instance: App\Security\Policies\InstancePermissionPolicy
     user: App\Security\Policies\UserPermissionPolicy
@@ -359,6 +363,7 @@ services:
   # helpers
   - App\Helpers\EvaluationLoadingHelper
   - App\Helpers\FailureHelper(@Doctrine\ORM\EntityManagerInterface, @App\Helpers\EmailHelper, %failures%)
+  - App\Helpers\FrontendLogger(%webapp.errorLog%)
   - App\Helpers\BrokerProxy(%broker%)
   - App\Helpers\BackendSubmitHelper
   - App\Helpers\SubmissionHelper
