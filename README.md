@@ -18,7 +18,8 @@
 >
 > `upcode` starts at `7471b71` rather than at the tip of `master`, because that is the commit the
 > deployment is verified against — see `COMPATIBILITY.md` in `upcode-deploy`. Upstream commits are
-> merged in deliberately, not inherited.
+> merged in deliberately, not inherited: upstream `master` was last merged at `89f8c92` (v2.24.0
+> and the frontend-logging endpoint after it), together with worker 2.0, which it needs.
 >
 > **What has changed here so far.** Four behaviour changes, each made for this deployment and each
 > a candidate to argue upstream rather than a local misconfiguration:
