@@ -196,17 +196,10 @@ class Loader
     {
         $sandboxConfig = new SandboxConfig();
 
-        if (!isset($data[SandboxConfig::NAME_KEY])) {
-            throw new JobConfigLoadingException(
-                "Task '" . $taskId . "': sandbox section does not contain required field '"
-                    . SandboxConfig::NAME_KEY . "'"
-            );
+        if (isset($data[SandboxConfig::NAME_KEY])) {
+            $sandboxConfig->setName($data[SandboxConfig::NAME_KEY]);
+            unset($data[SandboxConfig::NAME_KEY]);
         }
-        $sandboxConfig->setName($data[SandboxConfig::NAME_KEY]);
-        unset($data[SandboxConfig::NAME_KEY]);
-
-        // *** LOAD OPTIONAL ITEMS
-
         if (isset($data[SandboxConfig::STDIN_KEY])) {
             $sandboxConfig->setStdin($data[SandboxConfig::STDIN_KEY]);
             unset($data[SandboxConfig::STDIN_KEY]);
@@ -232,14 +225,14 @@ class Loader
             unset($data[SandboxConfig::OUTPUT_KEY]);
         }
 
-        if (isset($data[SandboxConfig::CARBONCOPY_STDOUT_KEY])) {
-            $sandboxConfig->setCarboncopyStdout($data[SandboxConfig::CARBONCOPY_STDOUT_KEY]);
-            unset($data[SandboxConfig::CARBONCOPY_STDOUT_KEY]);
+        if (isset($data[SandboxConfig::CARBON_COPY_STDOUT_KEY])) {
+            $sandboxConfig->setCarbonCopyStdout($data[SandboxConfig::CARBON_COPY_STDOUT_KEY]);
+            unset($data[SandboxConfig::CARBON_COPY_STDOUT_KEY]);
         }
 
-        if (isset($data[SandboxConfig::CARBONCOPY_STDERR_KEY])) {
-            $sandboxConfig->setCarboncopyStderr($data[SandboxConfig::CARBONCOPY_STDERR_KEY]);
-            unset($data[SandboxConfig::CARBONCOPY_STDERR_KEY]);
+        if (isset($data[SandboxConfig::CARBON_COPY_STDERR_KEY])) {
+            $sandboxConfig->setCarbonCopyStderr($data[SandboxConfig::CARBON_COPY_STDERR_KEY]);
+            unset($data[SandboxConfig::CARBON_COPY_STDERR_KEY]);
         }
 
         if (isset($data[SandboxConfig::CHDIR_KEY])) {

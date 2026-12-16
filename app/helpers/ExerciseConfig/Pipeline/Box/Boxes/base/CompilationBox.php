@@ -27,7 +27,7 @@ abstract class CompilationBox extends Box
     public static $RUNNER_FILE_PORT_KEY = "runner";
     public static $COMPILER_EXEC_PATH_PORT_KEY = "compiler-exec-path";
     public static $EXISTS_FAILED_MSG =
-        "Compilation process completed correctly but no executable file was yielded. Unable to proceed with testing.";
+    "Compilation process completed correctly but no executable file was yielded. Unable to proceed with testing.";
 
 
     /**
@@ -57,15 +57,15 @@ abstract class CompilationBox extends Box
         $task->setPriority(Priorities::$INITIATION);
         $task->setType(TaskType::$INITIATION);
 
-        $sandbox = (new SandboxConfig())->setName(LinuxSandbox::$ISOLATE)->setOutput(true);
+        $sandbox = (new SandboxConfig())->setName(LinuxSandbox::DEFAULT)->setOutput(true);
         $task->setSandboxConfig($sandbox);
 
         if ($params->isDebug()) {
             // My debug, you bow to no one...
             $sandbox->setStderrToStdout(true);
             $stdoutRandom = "compilation." . Random::generate(20) . ".out";
-            // all outputs are stored as carboncopies in results directory
-            $sandbox->setCarboncopyStdout(ConfigParams::$RESULT_DIR . $stdoutRandom);
+            // all outputs are stored as carbon copies in results directory
+            $sandbox->setCarbonCopyStdout(ConfigParams::$RESULT_DIR . $stdoutRandom);
         }
 
         return $task;
