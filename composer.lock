@@ -1838,16 +1838,16 @@
         },
         {
             "name": "latte/latte",
-            "version": "v3.1.11",
+            "version": "v3.1.10",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nette/latte.git",
-                "reference": "72c91b8558ca0deba79ea6119c3c2d7a1d393983"
+                "reference": "07669617ba91e3d1f4f754bdf3a6796c8cd0b043"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nette/latte/zipball/72c91b8558ca0deba79ea6119c3c2d7a1d393983",
-                "reference": "72c91b8558ca0deba79ea6119c3c2d7a1d393983",
+                "url": "https://api.github.com/repos/nette/latte/zipball/07669617ba91e3d1f4f754bdf3a6796c8cd0b043",
+                "reference": "07669617ba91e3d1f4f754bdf3a6796c8cd0b043",
                 "shasum": ""
             },
             "require": {
@@ -1920,9 +1920,9 @@
             ],
             "support": {
                 "issues": "https://github.com/nette/latte/issues",
-                "source": "https://github.com/nette/latte/tree/v3.1.11"
+                "source": "https://github.com/nette/latte/tree/v3.1.10"
             },
-            "time": "2026-12-02T15:31:23+00:00"
+            "time": "2026-11-23T02:24:09+00:00"
         },
         {
             "name": "league/commonmark",
