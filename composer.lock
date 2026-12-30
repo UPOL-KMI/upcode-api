@@ -1838,16 +1838,16 @@
         },
         {
             "name": "latte/latte",
-            "version": "v3.1.10",
+            "version": "v3.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nette/latte.git",
-                "reference": "07669617ba91e3d1f4f754bdf3a6796c8cd0b043"
+                "reference": "585b0d43567740336da1116595c4fcab78fcbd18"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nette/latte/zipball/07669617ba91e3d1f4f754bdf3a6796c8cd0b043",
-                "reference": "07669617ba91e3d1f4f754bdf3a6796c8cd0b043",
+                "url": "https://api.github.com/repos/nette/latte/zipball/585b0d43567740336da1116595c4fcab78fcbd18",
+                "reference": "585b0d43567740336da1116595c4fcab78fcbd18",
                 "shasum": ""
             },
             "require": {
@@ -1920,9 +1920,9 @@
             ],
             "support": {
                 "issues": "https://github.com/nette/latte/issues",
-                "source": "https://github.com/nette/latte/tree/v3.1.10"
+                "source": "https://github.com/nette/latte/tree/v3.1.12"
             },
-            "time": "2026-11-23T02:24:09+00:00"
+            "time": "2026-12-29T10:11:21+00:00"
         },
         {
             "name": "league/commonmark",
@@ -3061,16 +3061,16 @@
         },
         {
             "name": "nette/php-generator",
-            "version": "v4.2.6",
+            "version": "v4.2.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nette/php-generator.git",
-                "reference": "c8370353122485f4c4bc87151abcf886c87013eb"
+                "reference": "0af52e45f94ed9513fef5dae030e306bfbe4a713"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nette/php-generator/zipball/c8370353122485f4c4bc87151abcf886c87013eb",
-                "reference": "c8370353122485f4c4bc87151abcf886c87013eb",
+                "url": "https://api.github.com/repos/nette/php-generator/zipball/0af52e45f94ed9513fef5dae030e306bfbe4a713",
+                "reference": "0af52e45f94ed9513fef5dae030e306bfbe4a713",
                 "shasum": ""
             },
             "require": {
@@ -3127,9 +3127,9 @@
             ],
             "support": {
                 "issues": "https://github.com/nette/php-generator/issues",
-                "source": "https://github.com/nette/php-generator/tree/v4.2.6"
+                "source": "https://github.com/nette/php-generator/tree/v4.2.7"
             },
-            "time": "2026-12-28T18:11:39+00:00"
+            "time": "2026-12-29T10:25:57+00:00"
         },
         {
             "name": "nette/robot-loader",
